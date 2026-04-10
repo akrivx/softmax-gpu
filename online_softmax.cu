@@ -105,6 +105,8 @@ __global__ void online_softmax(
 
   __syncthreads();
 
+  global_md = smem[0];
+
   // PHASE 4: Each thread normalises its elements using the global (m, d)
   //          (this is the 2nd and only other memory read)
   for (int col = tid; col < cols; col += blockDim.x) {
